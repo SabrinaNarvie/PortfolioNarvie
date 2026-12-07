@@ -1,0 +1,252 @@
+
+:root{
+    --fond: #1e1033 ;
+    --fond-carte: #2e1a4a;
+    --texte: #f3e8ff;
+    --texte-secondaire: #c9b3e8;
+    --accent: #c084fc;
+    --accent-survol: #a855f7;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: "Segoe UI", sans-serif;
+    background: var(--fond);
+    color: var(--texte);
+    line-height: 1.6;
+}
+
+.apropos {
+    text-align: center;
+}
+
+
+
+a{
+    color: var(--accent);
+    text-decoration: none;
+}
+
+ul{
+    list-style: none;
+}
+
+header {
+    background: var(--fond-carte);
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--accent);
+
+}
+
+nav ul {
+    display: flexbox;
+    justify-content: right;
+    gap: 2rem;
+}
+
+nav a{
+    color: var(--texte);
+    transition: color 0.3s ease;
+}
+
+nav a:hover{
+    color: var(--accent);
+}
+
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.hero {
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+h1 {
+    font-size: 3rem;
+}
+
+.intro {
+    color: var(--texte-secondaire);
+}
+
+.role {
+    color: var(--accent);
+    font-size: 1.5rem;
+}
+
+.slogan {
+    font-style: italic;
+    color: var(--texte-secondaire);
+    margin-bottom: 2rem;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--fond);
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+btn:hover {
+    background: var(--accent-survol);
+    transform: scale(1.05);
+}
+
+
+h2 {
+    color: var(--accent);
+    margin: 2rem 0 1rem;
+}
+
+.apropos img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid var(--accent);
+}
+
+
+.grille-projets {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+.grille-projets h2 {
+    grid-column: 1 / -1;
+}
+
+.carte, .projet {
+    background: var(--fond-carte);
+    padding: 1.5rem;
+    border-radius: 12px;
+    transition:all 0.3s ease;
+}
+
+.carte:hover, .projet:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(34, 211, 238, 0.3);
+}
+
+
+form {
+    max-width: 500px;
+}
+
+.champ {
+    margin-bottom: 1rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.3rem;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 0.75rem;
+    background: var(--fond-carte);
+    color: var(--texte);
+    border: 1px solid var(--texte-secondaire);
+    border-radius: 8px;
+    font-family: inherit;
+}
+
+textarea {
+    resize: vertical;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+button {
+    background: var(--accent);
+    color: var(--fond);
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    color: var(--texte-secondaire);
+}
+
+.infos li {
+    margin-bottom: 0.5rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    nav ul {
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    main {
+        padding: 1rem;
+    }
+
+    .hero {
+        min-height: 60vh;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 2rem;
+    }
+
+    .role {
+        font-size: 1.2rem;
+    }
+
+    nav ul {
+        gap: 0.75rem;
+    }
+
+    header {
+        padding: 1rem;
+    }
+}
+
+/* Animation d'apparition */
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+section {
+    animation: apparition 0.8s ease forwards;
+}
